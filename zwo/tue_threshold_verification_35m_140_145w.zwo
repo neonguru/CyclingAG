@@ -1,0 +1,19 @@
+<workout_file>
+    <author>CyclingAG</author>
+    <name>Tuesday Progressive Threshold Verification (35m)</name>
+    <description>1h02m @ 135W FTP (~84 TSS, no taper needed): 17m WU with primers (5m @ 80W, 4m @ 95W, 3x[1m @ 130W / 1m @ 75W], 2m @ 75W) -&gt; 25m @ 140W (103.7% FTP) + 10m @ 145W (107.4% FTP) -&gt; 10m steady CD @ 60W. Target cadence ~84-88 rpm on main 35m block. HR Rule (138 bpm LTHR): during first 25m @ 140W, HR should stabilize around 134-137 bpm. At min 25, if HR &lt; 134 bpm, let ERG step up +5W (145W) for final 10m; if HR is already 135-138 bpm, tap ERG bias -3% to hold 140W cleanly to finish. (If Zwift FTP is already bumped to 140W before Jan 20, this automatically scales to verify 145W -&gt; 150W.)</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="Threshold"/>
+        <tag name="FTP"/>
+    </tags>
+    <workout>
+        <SteadyState Duration="300" Power="0.593"/>
+        <SteadyState Duration="240" Power="0.704"/>
+        <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="0.963" OffPower="0.556"/>
+        <SteadyState Duration="120" Power="0.556"/>
+        <SteadyState Duration="1500" Power="1.037"/>
+        <SteadyState Duration="600" Power="1.074"/>
+        <SteadyState Duration="600" Power="0.444"/>
+    </workout>
+</workout_file>

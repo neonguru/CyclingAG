@@ -1,0 +1,16 @@
+<workout_file>
+    <author>CyclingAG</author>
+    <name>Thursday 2.0h Endurance Plateau (90-100W)</name>
+    <description>2h00m @ 135W FTP (~96 TSS): 20m @ 90W -&gt; 50m @ 95W -&gt; 40m @ 100W -&gt; 10m @ 60W. Cadence ~78-84 rpm. Keep HR &lt;=122 bpm LT1 ceiling (drop bias 5% if sustained HR &gt;122 bpm).</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="Endurance"/>
+        <tag name="Zone2"/>
+    </tags>
+    <workout>
+        <SteadyState Duration="1200" Power="0.667"/>
+        <SteadyState Duration="3000" Power="0.704"/>
+        <SteadyState Duration="2400" Power="0.741"/>
+        <SteadyState Duration="600" Power="0.444"/>
+    </workout>
+</workout_file>

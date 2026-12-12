@@ -1,0 +1,17 @@
+<workout_file>
+	<author>Mark McKinney (via TrainingPeaks)</author>
+	<name>Endurance 2.5hr</name>
+	<description>Endurance ride</description>
+	<sportType>bike</sportType>
+	<tags/>
+	<workout>
+		<SteadyState Duration="3600" Power="0.65">
+		</SteadyState>
+		<SteadyState Duration="3600" Power="0.7">
+		</SteadyState>
+		<SteadyState Duration="1200" Power="0.73">
+		</SteadyState>
+		<Cooldown Duration="600" PowerHigh="0.35" PowerLow="0.55">
+		</Cooldown>
+	</workout>
+</workout_file>

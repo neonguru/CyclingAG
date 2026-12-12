@@ -1,0 +1,15 @@
+<workout_file>
+    <author>CyclingAG</author>
+    <name>Sunday 1.5h Bridge Z2 (85-95W)</name>
+    <description>1h30m @ 135W FTP (~66 TSS): 20m @ 85W -&gt; 60m @ 95W -&gt; 10m @ 60W. Cadence ~78-82 rpm. Cap HR &lt;=117 bpm (drop bias 5% if &gt;117-118 bpm).</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="Endurance"/>
+        <tag name="Zone2"/>
+    </tags>
+    <workout>
+        <SteadyState Duration="1200" Power="0.630"/>
+        <SteadyState Duration="3600" Power="0.704"/>
+        <SteadyState Duration="600" Power="0.444"/>
+    </workout>
+</workout_file>

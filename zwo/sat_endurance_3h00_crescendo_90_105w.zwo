@@ -1,0 +1,17 @@
+<workout_file>
+    <author>CyclingAG</author>
+    <name>Saturday 3.0h Endurance Crescendo (90-105W)</name>
+    <description>3h00m @ 135W FTP (~151 TSS): 25m @ 90W -&gt; 65m @ 95W -&gt; 60m @ 100W -&gt; 20m @ 105W -&gt; 10m @ 60W. Cadence ~78-84 rpm; fuel 40-55g carbs/hr. Drop bias 5% if sustained HR &gt;122 bpm (125 bpm in 105W finisher).</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="Endurance"/>
+        <tag name="Zone2"/>
+    </tags>
+    <workout>
+        <SteadyState Duration="1500" Power="0.667"/>
+        <SteadyState Duration="3900" Power="0.704"/>
+        <SteadyState Duration="3600" Power="0.741"/>
+        <SteadyState Duration="1200" Power="0.778"/>
+        <SteadyState Duration="600" Power="0.444"/>
+    </workout>
+</workout_file>

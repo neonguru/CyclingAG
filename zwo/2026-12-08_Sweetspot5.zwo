@@ -1,0 +1,15 @@
+<workout_file>
+	<author>Mark McKinney (via TrainingPeaks)</author>
+	<name>Sweet spot 5x</name>
+	<description></description>
+	<sportType>bike</sportType>
+	<tags/>
+	<workout>
+		<IntervalsT Repeat="1" OnDuration="300" OnPower="0.62" OffDuration="180" OffPower="0.78">
+		</IntervalsT>
+		<IntervalsT Repeat="5" OnDuration="720" OnPower="0.89" OffDuration="180" OffPower="0.62">
+		</IntervalsT>
+		<Cooldown Duration="600" PowerHigh="0.35" PowerLow="0.55">
+		</Cooldown>
+	</workout>
+</workout_file>

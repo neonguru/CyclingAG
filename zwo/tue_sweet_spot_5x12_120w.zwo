@@ -1,0 +1,16 @@
+<workout_file>
+    <author>CyclingAG</author>
+    <name>Tuesday Sweet Spot 5x12m (120W)</name>
+    <description>1h33m @ 135W FTP (~103 TSS): 8m WU (5m @ 80W, 3m @ 100W) -&gt; 5x(12m @ 120W / 3m @ 80W) -&gt; 10m CD @ 60W. Cadence ~82-86 rpm on work reps. Target Reps 4-5 HR 126-132 bpm; drop bias 5% if &gt;133-134 bpm.</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="SweetSpot"/>
+        <tag name="Intervals"/>
+    </tags>
+    <workout>
+        <SteadyState Duration="300" Power="0.593"/>
+        <SteadyState Duration="180" Power="0.741"/>
+        <IntervalsT Repeat="5" OnDuration="720" OffDuration="180" OnPower="0.889" OffPower="0.593"/>
+        <SteadyState Duration="600" Power="0.444"/>
+    </workout>
+</workout_file>
