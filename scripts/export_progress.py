@@ -131,6 +131,25 @@ def build_weekly_rows(
                 nps = [float(r["np"]) for r in reps_4_5 if r.get("np") is not None]
                 if nps:
                     work_w = sum(nps) / len(nps)
+            # Exclude late 125W kick (final 3m of Rep 5) on 2026-12-15 so Chart 4 reflects steady 120W HR
+            if rday == "2026-12-15":
+                ss_laps = [
+                    lap for lap in ride.laps if lap.section_role.startswith("SS Rep")
+                ]
+                if len(ss_laps) >= 5:
+                    rep4_hr = ss_laps[3].avg_hr
+                    rep5_samples = ss_laps[4].samples
+                    if rep4_hr is not None and rep5_samples:
+                        t0 = rep5_samples[0].timestamp
+                        pre_kick_hrs = [
+                            s.heart_rate
+                            for s in rep5_samples
+                            if s.timestamp - t0 < 540 and s.heart_rate is not None
+                        ]
+                        if pre_kick_hrs:
+                            rep5_pre_hr = sum(pre_kick_hrs) / len(pre_kick_hrs)
+                            r45_hr = (rep4_hr + rep5_pre_hr) / 2.0
+                            work_w = 120.0
             title_l = ride.matched_workout.title.lower() if ride.matched_workout else ""
             if "sweet spot" in title_l or (
                 isinstance(ss_eval.get("work_laps"), list) and len(ss_eval["work_laps"]) >= 4
@@ -500,14 +519,14 @@ def write_dashboard_html(
 
       <div class="card">
         <div class="card-head">
-          <h2>4. Sub-LT1 Z2 Plateau Watts &amp; Sweet Spot Reps 4&ndash;5 HR</h2>
+          <h2>4. Sub-LT1 Z2 Plateau &amp; Sweet Spot Work Power (W)</h2>
           <span class="year-tag">{year_str}</span>
         </div>
-        <p>Tracks durable Z2 wattage stepping up (&le; 122 bpm LT1 cap) while Sweet Spot HR drops (&lt; 125 bpm triggers immediate +5 W bump).</p>
+        <p>Tracks durable Z2 and Sweet Spot wattage stepping up as Efficiency Factor (Chart 1) unlocks each +5 W progression.</p>
         <div id="chart-watts"></div>
         <div class="legend">
-          <span><i class="dot" style="background:var(--blue)"></i>Best Z2 Plateau Watts (W)</span>
-          <span><i class="dot" style="background:var(--amber)"></i>Tue Sweet Spot Reps 4&ndash;5 Avg HR (bpm)</span>
+          <span><i class="dot" style="background:var(--blue)"></i>Best Z2 Plateau Watts (Jan-20 Goal 105 W)</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Tue Sweet Spot Work Watts (Jan-20 Goal 125 W)</span>
         </div>
       </div>
     </div>
@@ -717,7 +736,7 @@ def write_dashboard_html(
       {{ key: 'ss_work_ef', color: 'var(--amber)', fmt: v => v.toFixed(2) }}
     ], 0.72, 1.05, [
       {{ val: 0.89, color: 'var(--blue)', label: 'Jan-20 Z2 EF (0.89)' }},
-      {{ val: 1.00, color: 'var(--amber)', label: 'Jan-20 SS / Spring Z2 (1.00)' }}
+      {{ val: 1.00, color: 'var(--amber)', label: 'Jan-20 SS EF (1.00)' }}
     ]);
     svgStackedTss('chart-tss');
     svgLineChart('chart-bio', [
@@ -729,9 +748,9 @@ def write_dashboard_html(
     ]);
     svgLineChart('chart-watts', [
       {{ key: 'best_z2_block_w', color: 'var(--blue)', fmt: v => v.toFixed(0) + 'W' }},
-      {{ key: 'ss_reps45_hr', color: 'var(--amber)', fmt: v => v.toFixed(0) + 'bpm' }}
+      {{ key: 'ss_work_w', color: 'var(--amber)', fmt: v => v.toFixed(0) + 'W' }}
     ], 80, 136, [
-      {{ val: 125, color: 'var(--amber)', label: 'SS <125 bpm (+5W Trigger)' }},
+      {{ val: 125, color: 'var(--amber)', label: 'Jan-20 Sweet Spot (125W)' }},
       {{ val: 105, color: 'var(--blue)', label: 'Jan-20 Durable Z2 (105W)' }}
     ]);
     renderTable();

@@ -188,7 +188,7 @@
       <div>
         <h1>CyclingAG — Weekly Aerobic &amp; Threshold Progress Dashboard</h1>
         <div class="sub">
-          Data Span: <strong>Oct-28, 2026 – Dec-10, 2026</strong> &nbsp;&bull;&nbsp;
+          Data Span: <strong>Oct-28, 2026 – Dec-15, 2026</strong> &nbsp;&bull;&nbsp;
           X-axis dates show <strong>Month-Day</strong> (<code>Mmm-DD</code>) closing each <strong>Wed &rarr; Tue</strong> training week (<code>*</code> = latest date of in-progress week)
         </div>
       </div>
@@ -243,14 +243,14 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>4. Sub-LT1 Z2 Plateau Watts &amp; Sweet Spot Reps 4&ndash;5 HR</h2>
+          <h2>4. Sub-LT1 Z2 Plateau &amp; Sweet Spot Work Power (W)</h2>
           <span class="year-tag">2026</span>
         </div>
-        <p>Tracks durable Z2 wattage stepping up (&le; 122 bpm LT1 cap) while Sweet Spot HR drops (&lt; 125 bpm triggers immediate +5 W bump).</p>
+        <p>Tracks durable Z2 and Sweet Spot wattage stepping up as Efficiency Factor (Chart 1) unlocks each +5 W progression.</p>
         <div id="chart-watts"></div>
         <div class="legend">
-          <span><i class="dot" style="background:var(--blue)"></i>Best Z2 Plateau Watts (W)</span>
-          <span><i class="dot" style="background:var(--amber)"></i>Tue Sweet Spot Reps 4&ndash;5 Avg HR (bpm)</span>
+          <span><i class="dot" style="background:var(--blue)"></i>Best Z2 Plateau Watts (Jan-20 Goal 105 W)</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Tue Sweet Spot Work Watts (Jan-20 Goal 125 W)</span>
         </div>
       </div>
     </div>
@@ -267,7 +267,7 @@
           <h3>📅 Weekly Date Windows (<code>Mmm-DD</code>) &amp; Year Reference</h3>
           <ul>
             <li><strong>Wednesday &rarr; Tuesday Cycle:</strong> Training weeks run <strong>Wed &rarr; Tue</strong> so each 7-day block ends with Tuesday's benchmark Sweet Spot session and weekly TrainingPeaks CSV export.</li>
-            <li><strong>Month-Day X-Axis Labels:</strong> Completed weeks display their closing Tuesday date (e.g., <code>Dec-08</code> = week of <code>Dec-02 &rarr; Dec-08</code>). An asterisk (e.g., <code>Dec-10*</code>) marks an <strong>in-progress week</strong> through its latest logged workout date.</li>
+            <li><strong>Month-Day X-Axis Labels:</strong> Completed weeks display their closing Tuesday date (e.g., <code>Dec-08</code> = week of <code>Dec-02 &rarr; Dec-08</code>). An asterisk (e.g., <code>Dec-15</code>) marks an <strong>in-progress week</strong> through its latest logged workout date.</li>
             <li><strong>Year Tracking:</strong> The active year span (<strong>2026</strong>) is shown in the top-right badge, each chart header, and the summary table below (automatically marking <code>2026 &rarr; 2027</code> transitions).</li>
           </ul>
         </div>
@@ -511,29 +511,29 @@
   {
     "week_num": "W7",
     "year": 2026,
-    "axis_md": "Dec-10*",
+    "axis_md": "Dec-15",
     "window_md": "Dec-09 \u2192 Dec-15",
     "start_date": "2026-12-09",
     "end_date": "2026-12-15",
-    "status": "in_progress",
+    "status": "complete",
     "working_ftp_w": 135,
-    "bike_hours": 3.01,
-    "bike_rides": 2,
-    "bike_tss": 124.4,
-    "walk_tss": 17.9,
-    "golf_tss": 30.0,
-    "total_tss": 172.3,
-    "avg_rhr_bpm": 44.5,
-    "avg_hrv_ms": 46.5,
-    "z2_ride_ef": 0.814,
+    "bike_hours": 10.1,
+    "bike_rides": 6,
+    "bike_tss": 472.5,
+    "walk_tss": 69.0,
+    "golf_tss": 120.0,
+    "total_tss": 661.5,
+    "avg_rhr_bpm": 45.7,
+    "avg_hrv_ms": 44.6,
+    "z2_ride_ef": 0.812,
     "best_z2_block_w": 100.0,
     "best_z2_block_ef": 0.848,
     "best_z2_block_hr": 118.0,
     "best_z2_block_drift_pct": 2.15,
-    "ss_work_w": null,
-    "ss_reps45_hr": null,
-    "ss_work_ef": null,
-    "ss_work_drift_pct": null
+    "ss_work_w": 120.0,
+    "ss_reps45_hr": 128.6,
+    "ss_work_ef": 0.945,
+    "ss_work_drift_pct": 2.98
   }
 ];
     const labels = DATA.map(d => d.axis_md);
@@ -650,7 +650,7 @@
       { key: 'ss_work_ef', color: 'var(--amber)', fmt: v => v.toFixed(2) }
     ], 0.72, 1.05, [
       { val: 0.89, color: 'var(--blue)', label: 'Jan-20 Z2 EF (0.89)' },
-      { val: 1.00, color: 'var(--amber)', label: 'Jan-20 SS / Spring Z2 (1.00)' }
+      { val: 1.00, color: 'var(--amber)', label: 'Jan-20 SS EF (1.00)' }
     ]);
     svgStackedTss('chart-tss');
     svgLineChart('chart-bio', [
@@ -662,9 +662,9 @@
     ]);
     svgLineChart('chart-watts', [
       { key: 'best_z2_block_w', color: 'var(--blue)', fmt: v => v.toFixed(0) + 'W' },
-      { key: 'ss_reps45_hr', color: 'var(--amber)', fmt: v => v.toFixed(0) + 'bpm' }
+      { key: 'ss_work_w', color: 'var(--amber)', fmt: v => v.toFixed(0) + 'W' }
     ], 80, 136, [
-      { val: 125, color: 'var(--amber)', label: 'SS <125 bpm (+5W Trigger)' },
+      { val: 125, color: 'var(--amber)', label: 'Jan-20 Sweet Spot (125W)' },
       { val: 105, color: 'var(--blue)', label: 'Jan-20 Durable Z2 (105W)' }
     ]);
     renderTable();
