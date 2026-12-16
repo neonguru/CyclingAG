@@ -2,6 +2,12 @@
 
 This workspace pairs your TrainingPeaks/Garmin ride files with Antigravity's local Python scripts and custom prompt workflows to track your Base 1–2 → STP progression (`135 W` FTP / `138 bpm` LTHR).
 
+### Zwift Username
+
+**M.2xTKR** 
+: *2 times Total Knee Replacements*
+
+> This is my return to cycling after 20 years of recovery
 ---
 
 ## 1. Folder Structure
